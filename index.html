@@ -1,0 +1,157 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>EcoEnergy Home</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <h1>⚡ EcoEnergy Home 🌱</h1>
+    <p>Ahorra electricidad y ayuda al planeta</p>
+
+    <form method="POST">
+
+        <label>📺 Horas de uso TV:</label>
+        <input type="number" step="0.1" name="tv" required>
+
+        <label>🌀 Horas de uso Ventilador:</label>
+        <input type="number" step="0.1" name="ventilador" required>
+
+        <label>❄️ Horas de uso Aire Acondicionado:</label>
+        <input type="number" step="0.1" name="aire" required>
+
+        <label>💡 Horas de uso Luces:</label>
+        <input type="number" step="0.1" name="luces" required>
+
+        <label>🧊 Horas de uso Nevera:</label>
+        <input type="number" step="0.1" name="nevera" required>
+
+        <button type="submit">Calcular Consumo</button>
+
+    </form>
+
+    {% if resultado %}
+
+    <div class="resultado">
+
+        <h2>⚡ Consumo estimado: {{ resultado }} kWh</h2>
+
+        <p>{{ consejo }}</p>
+
+        {% if resultado < 5 %}
+            <h3>🌳 Nivel ecológico: Excelente</h3>
+        {% elif resultado < 10 %}
+            <h3>🌱 Nivel ecológico: Bueno</h3>
+        {% else %}
+            <h3>🔥 Nivel ecológico: Alto consumo</h3>
+        {% endif %}
+
+        <div class="eco-tip">
+            <h3>🌿 Consejo ecológico</h3>
+            <p>{{ consejo_ecologico }}</p>
+        </div>
+
+    </div>
+
+    <div class="grafica">
+
+        <h3>📊 Consumo por dispositivo</h3>
+
+        <canvas id="miGrafica"></canvas>
+
+    </div>
+
+    <script>
+
+        let datos = [
+            {{ consumo_tv }},
+            {{ consumo_ventilador }},
+            {{ consumo_aire }},
+            {{ consumo_luces }},
+            {{ consumo_nevera }}
+        ];
+
+        let colores = [];
+
+        for(let i = 0; i < datos.length; i++){
+
+            if(datos[i] < 1){
+                colores.push("#4CAF50");
+            }
+            else if(datos[i] < 3){
+                colores.push("#FFC107");
+            }
+            else{
+                colores.push("#F44336");
+            }
+        }
+
+        const ctx = document.getElementById('miGrafica');
+
+        new Chart(ctx, {
+
+            type: 'bar',
+
+            data: {
+
+                labels: [
+                    '📺 TV',
+                    '🌀 Ventilador',
+                    '❄️ Aire',
+                    '💡 Luces',
+                    '🧊 Nevera'
+                ],
+
+                datasets: [{
+                    label: 'Consumo (kWh)',
+                    data: datos,
+                    backgroundColor: colores,
+                    borderRadius: 12
+                }]
+            },
+
+            options: {
+
+                responsive: true,
+
+                plugins: {
+
+                    legend: {
+                        labels: {
+                            font: {
+                                size: 14
+                            }
+                        }
+                    }
+                },
+
+                scales: {
+
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'kWh'
+                        }
+                    }
+                }
+            }
+        });
+
+    </script>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
+```

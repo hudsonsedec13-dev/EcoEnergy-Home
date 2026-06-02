@@ -1,0 +1,104 @@
+body {
+    background: #dff6f0;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+.contenedor {
+    max-width: 500px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0px 0px 15px rgba(0,0,0,0.2);
+}
+
+h1 {
+    color: #1f8a70;
+    text-align: center;
+}
+
+p {
+    text-align: center;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    border: 2px solid #1f8a70;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 12px;
+    background: #1f8a70;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #166b57;
+}
+
+.resultado {
+    margin-top: 20px;
+    background: #e8fff5;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.eco-tip {
+    margin-top: 15px;
+    background-color: #f0fff4;
+    padding: 10px;
+    border-left: 5px solid green;
+    border-radius: 8px;
+}
+
+.grafica {
+    margin-top: 20px;
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.eco-tip{
+    margin-top:15px;
+    background:#f0fff4;
+    padding:12px;
+    border-left:5px solid #4CAF50;
+    border-radius:10px;
+}
+
+.grafica{
+    margin-top:25px;
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.15);
+}
+
+.grafica h3{
+    text-align:center;
+    color:#1f8a70;
+}
+
+.resultado h3{
+    text-align:center;
+    color:#1f8a70;
+}
